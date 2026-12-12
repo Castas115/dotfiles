@@ -80,7 +80,12 @@ ShellRoot {
                 font.family: "JetBrainsMono Nerd Font Mono"
                 font.pixelSize: 13
                 property date now: new Date()
-                text: Qt.formatDateTime(now, "HH:mm - ddd dd MMM")
+                function isoWeek(d) {
+                    const t = new Date(d.getFullYear(), d.getMonth(), d.getDate());
+                    t.setDate(t.getDate() + 4 - (t.getDay() || 7));
+                    return Math.ceil((((t - new Date(t.getFullYear(), 0, 1)) / 86400000) + 1) / 7);
+                }
+                text: Qt.formatDateTime(now, "HH:mm - dd MMM - ddd") + " W" + isoWeek(now)
 
                 Timer {
                     interval: 1000
