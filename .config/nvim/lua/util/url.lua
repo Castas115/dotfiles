@@ -1,6 +1,7 @@
 local M = {}
 
-local URL_PATTERN = "https?://[^%s)]+"
+local URL_PATTERN = "https?://[^%s)\"'<>]+"
+local URL_TRIM_TRAILING = "[%.,;:!?]+$"
 
 local function find_under_cursor(line, col, pattern)
 	local pos = 1
@@ -8,7 +9,8 @@ local function find_under_cursor(line, col, pattern)
 		local s, e = line:find(pattern, pos)
 		if not s then return nil end
 		if col >= s and col <= e + 1 then
-			return line:sub(s, e)
+			local match = line:sub(s, e)
+			return (match:gsub(URL_TRIM_TRAILING, ""))
 		end
 		pos = e + 1
 	end
