@@ -35,3 +35,7 @@ Example — destructive op:
 ## Boundaries
 
 Code/commits/PRs: write normal.
+
+## Commits
+
+No long comment bodies. No `Co-Authored-By:` line. Code: no comments unless truly necessary.
