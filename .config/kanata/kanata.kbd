@@ -19,11 +19,11 @@
   ht 160
 )
 
+
 (defalias
   w (tap-hold $tt $ht w (layer-while-held nums_icons))
   o (tap-hold $tt $ht o (layer-while-held nums_icons))
   e (tap-hold $tt $ht e (layer-while-held num_brackets))
-  t (tap-hold $tt $ht t (layer-while-held macros))
   del (tap-hold $tt $ht del (layer-while-held fkeys))
   tab (tap-hold $tt $ht tab (layer-while-held fkeys))
 
@@ -32,7 +32,9 @@
   d (tap-hold $tt $ht d lctl)
   f (tap-hold $tt $ht f lsft)
   g (tap-hold $tt $ht g (layer-while-held mouse))
-  ctl (tap-dance $tt (lctl (dynamic-macro-record-stop-truncate 3)))
+  ctl (layer-switch digits)
+  ctl_off (layer-switch base)
+  vclick (macro-repeat mlft 50)
 
   j (tap-hold $tt $ht j lsft)
   k (tap-hold $tt $ht k lctl)
@@ -61,7 +63,7 @@
   tab  lsft @ctl @A-C @A-S @arrs @ret_altgr rsft
   _ _ _ _ _ _ _ _ _ _ _ _
   \ [ ' \
-  q    @w   @e   r    @t       y    u    i    @o   p
+  q    @w   @e   r    t        y    u    i    @o   p
   @a   @s   @d   @f   @g       h    @j   @k   @l   @;
   @z   @x   @c   @v   @b       @n   @m   ,    .    /
             @esc @spc @tab     @del @arrs ret
@@ -137,33 +139,6 @@
 )
 
 (defalias
-  dr0 (dynamic-macro-record 0)
-  dp0 (dynamic-macro-play 0)
-  dr1 (dynamic-macro-record 1)
-  dp1 (dynamic-macro-play 1)
-  dr2 (dynamic-macro-record 2)
-  dp2 (dynamic-macro-play 2)
-  dr3 (dynamic-macro-record 3)
-  dp3 (dynamic-macro-play 3)
-  dr4 (dynamic-macro-record 4)
-  dp4 (dynamic-macro-play 4)
-  dr5 (dynamic-macro-record 5)
-  dp5 (dynamic-macro-play 5)
-  s1x (on-press-fakekey-delay  50)
-)
-
-(deflayer macros
-  _ _ _ _ _ _ _ _
-  _ _ _ _ _ _ _ _ _ _ _ _
-  _ _ _ _
-
-  @dr2 @dr3 @dp3 @dp2 XX       _    _    _    _    _
-  @s1x @dr1 @dp1 @dp0 @dr0     _    _    _    _    _
-  _    @dr5 @dp5 @dp4 @dr4     _    _    _    _    _
-            _    _    _        _    _    _
-)
-
-(defalias
   😂 (unicode 😂)
   😅 (unicode 😅)
   😉 (unicode 😉)
@@ -219,6 +194,17 @@
   @👀  @😭  @😎  @😂  @😳       @😘  @😚  @🤔  @🔥  @💀
   @😌  @😔  @😏  @😒  @🥵       XX   @😡  @😠  @🤬  @😴
             @🖕  _    _         _    _    _
+)
+
+(deflayer digits
+  _ _ @ctl_off _ _ _ _ _
+  _ _ _ _ _ _ _ _ _ _ _ _
+  _ _ _ _
+
+  6    7    8    9    0        _    _    _    _    _
+  1    2    3    4    5        _    _    _    _    _
+  _    _    _    @vclick _     _    _    _    _    _
+            _    _    _        _    _    _
 )
 
 (deflayer copy
