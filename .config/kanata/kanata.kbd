@@ -32,9 +32,6 @@
   d (tap-hold $tt $ht d lctl)
   f (tap-hold $tt $ht f lsft)
   g (tap-hold $tt $ht g (layer-while-held mouse))
-  ctl (layer-switch digits)
-  ctl_off (layer-switch base)
-  vclick (macro-repeat mlft 50)
 
   j (tap-hold $tt $ht j lsft)
   k (tap-hold $tt $ht k lctl)
@@ -60,7 +57,7 @@
 )
 
 (deflayer base
-  tab  lsft @ctl @A-C @A-S @arrs @ret_altgr rsft
+  tab  lsft lctl @A-C @A-S @arrs @ret_altgr rsft
   _ _ _ _ _ _ _ _ _ _ _ _
   \ [ ' \
   q    @w   @e   r    t        y    u    i    @o   p
@@ -194,17 +191,6 @@
   @👀  @😭  @😎  @😂  @😳       @😘  @😚  @🤔  @🔥  @💀
   @😌  @😔  @😏  @😒  @🥵       XX   @😡  @😠  @🤬  @😴
             @🖕  _    _         _    _    _
-)
-
-(deflayer digits
-  _ _ @ctl_off _ _ _ _ _
-  _ _ _ _ _ _ _ _ _ _ _ _
-  _ _ _ _
-
-  6    7    8    9    0        _    _    _    _    _
-  1    2    3    4    5        _    _    _    _    _
-  _    _    _    @vclick _     _    _    _    _    _
-            _    _    _        _    _    _
 )
 
 (deflayer copy
