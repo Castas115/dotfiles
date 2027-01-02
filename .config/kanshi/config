@@ -4,7 +4,7 @@ output "LG Display 0x0555 0x000492A0"{
 }
 
 output "LG Electronics LG ULTRAGEAR 306NTDV47282" {
-	mode 2560x1440@144
+	mode 2560x1440@143.97301
 	alias $HOME_2K
 }
 
@@ -15,19 +15,9 @@ output "Philips Consumer Electronics Company PHL 243V7 UK02128017955" {
 
 ###  WORK  ###
 
-output "AU Optronics 0x70B3 0x0000FFA1"{
-	mode 1920x1200@60
-	alias $HP_WORK
-}
-
-output "HP Inc. HP P24h G5 3CM5090R6G"{
-	mode 1920x1080@60
-	alias $WORK_L
-}
-
-output "HP Inc. HP P24h G5 3CM5090R78"{
-	mode 1920x1080@60
-	alias $WORK_R
+output "AU Optronics B156HAN15.H *"{
+	mode 1920x1080@144.06300
+	alias $ASUS
 }
 
 profile s_home {
@@ -40,18 +30,12 @@ profile s_laptop {
 	output $SURFACE enable position 0,0 scale 1.5
 }
 
-profile w_laptop {
-	output $HP_WORK enable position 0,0 scale 1.066667
+profile asus_laptop {
+	output $ASUS enable position 0,0 scale 1
 }
 
-profile w_dock {
-	output $WORK_L enable position 0,0
-	output $WORK_R enable position 1920,0
-	output $HP_WORK enable position 3840,0 scale 1.066667
-}
-
-profile w_home {
-	output $HP_WORK enable position 350,1440 scale 1.066667
+profile asus_home {
+	output $ASUS enable position 350,1440 scale 1
 	output $HOME_2K enable position 0,0
 	output $HOME_PHILIPS enable position 2560,0
 }
